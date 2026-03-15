@@ -1,0 +1,79 @@
+{
+  "entities": {
+    "User": {
+      "title": "User",
+      "description": "Información del usuario de LuxeRide",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "description": "ID único de Firebase Auth" },
+        "displayName": { "type": "string", "description": "Nombre visible" },
+        "email": { "type": "string", "description": "Correo electrónico" },
+        "photoURL": { "type": "string", "description": "URL de la foto de perfil" },
+        "role": { "type": "string", "enum": ["client", "driver", "admin"], "description": "Rol del usuario" },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Fecha de creación" }
+      },
+      "required": ["uid", "email", "role"]
+    },
+    "Ride": {
+      "title": "Ride",
+      "description": "Información de un viaje solicitado",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "passengerId": { "type": "string" },
+        "driverId": { "type": "string" },
+        "pickup": {
+          "type": "object",
+          "properties": {
+            "address": { "type": "string" },
+            "lat": { "type": "number" },
+            "lng": { "type": "number" }
+          }
+        },
+        "destination": {
+          "type": "object",
+          "properties": {
+            "address": { "type": "string" },
+            "lat": { "type": "number" },
+            "lng": { "type": "number" }
+          }
+        },
+        "status": { "type": "string", "enum": ["requested", "accepted", "in_progress", "completed", "cancelled"] },
+        "price": { "type": "number" },
+        "vehicleType": { "type": "string", "enum": ["luxury_sedan", "suv_premium", "executive_van"] },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["passengerId", "pickup", "destination", "status", "price", "vehicleType"]
+    },
+    "Driver": {
+      "title": "Driver",
+      "description": "Información de un conductor registrado",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "name": { "type": "string" },
+        "email": { "type": "string" },
+        "phone": { "type": "string" },
+        "vehicle": { "type": "string" },
+        "plate": { "type": "string" },
+        "status": { "type": "string", "enum": ["active", "inactive"] },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["name", "email", "phone", "vehicle", "plate", "status"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": "User",
+      "description": "Perfiles de usuario"
+    },
+    "/rides/{rideId}": {
+      "schema": "Ride",
+      "description": "Solicitudes de viaje"
+    },
+    "/drivers/{driverId}": {
+      "schema": "Driver",
+      "description": "Conductores registrados"
+    }
+  }
+}

@@ -1,0 +1,5 @@
+{
+  "name": "RoyalWay",
+  "description": "Servicio de transporte de lujo RoyalWay. Elegancia y confort en cada viaje.",
+  "requestFramePermissions": ["geolocation"]
+}
